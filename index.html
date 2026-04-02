@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>IronVow</title>
 
 <style>
@@ -11,17 +11,20 @@ body {
     background: black;
     color: white;
     font-family: monospace;
+    overflow-x: hidden;
 }
 
 /* ENTRY */
 #entry {
     height: 100vh;
+    padding: 20px;
     display: flex;
     justify-content: center;
     align-items: center;
     flex-direction: column;
     background: url("https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1") center/cover;
     position: relative;
+    text-align: center;
 }
 
 #entry::after {
@@ -49,14 +52,15 @@ body {
 
 .enter {
     z-index: 2;
-    font-size: 26px;
+    font-size: 22px;
     cursor: pointer;
 }
 
-/* PASSWORD */
 #passwordBox, #access {
     display: none;
     z-index: 2;
+    width: 90%;
+    max-width: 300px;
     text-align: center;
 }
 
@@ -66,53 +70,67 @@ input {
     background: black;
     border: 1px solid white;
     color: white;
+    width: 100%;
 }
 
 button {
-    padding: 10px;
+    padding: 12px;
     margin-top: 10px;
     cursor: pointer;
     width: 100%;
+    font-size: 16px;
 }
 
 /* STORE */
 #store {
     display: none;
-    padding: 20px;
+    padding: 15px;
     background: #0a0a0a;
     min-height: 100vh;
 }
 
+h2 {
+    text-align: center;
+    font-size: 22px;
+}
+
 .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 20px;
+    grid-template-columns: 1fr;
+    gap: 15px;
 }
 
 .card {
     background: #111;
-    padding: 10px;
+    padding: 12px;
     text-align: center;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
 }
 
 img {
     width: 100%;
+    height: auto;
     border-radius: 8px;
+    object-fit: cover;
 }
 
 /* CART */
 #cartBox {
     display: none;
     background: #111;
-    padding: 15px;
-    margin-top: 20px;
+    padding: 12px;
+    margin-top: 15px;
+    border-radius: 10px;
 }
 
-/* MOBILE */
-@media (max-width: 600px) {
-    .grid {
-        grid-template-columns: 1fr;
-    }
+/* TOUCH */
+button, .enter {
+    min-height: 44px;
 }
 </style>
 </head>
@@ -137,29 +155,28 @@ img {
 
     <h2>IronVow</h2>
 
-    <p onclick="toggleCart()" style="cursor:pointer;">
+    <p onclick="toggleCart()" style="cursor:pointer; text-align:center;">
         Cart (<span id="cartCount">0</span>) - KES <span id="total">0</span>
     </p>
 
     <div class="grid">
 
-        <!-- REPLACE IMAGES WITH YOUR CANVA EXPORTS -->
         <div class="card">
-            <img src="tee.png">
+            <img src="tee.png" onerror="this.src='https://via.placeholder.com/300'">
             <h3>Iron Tee</h3>
             <p>KES 1200</p>
             <button onclick="addCart('Iron Tee',1200)">Add</button>
         </div>
 
         <div class="card">
-            <img src="hoodie.png">
+            <img src="hoodie.png" onerror="this.src='https://via.placeholder.com/300'">
             <h3>Warrior Hoodie</h3>
             <p>KES 3500</p>
             <button onclick="addCart('Warrior Hoodie',3500)">Add</button>
         </div>
 
         <div class="card">
-            <img src="cap.png">
+            <img src="cap.png" onerror="this.src='https://via.placeholder.com/300'">
             <h3>Minimal Cap</h3>
             <p>KES 900</p>
             <button onclick="addCart('Minimal Cap',900)">Add</button>
@@ -182,7 +199,7 @@ img {
 <script>
 let cart = [];
 let total = 0;
-let password = "iron"; // CHANGE THIS
+let password = "iron";
 
 function showPassword(){
     document.querySelector(".enter").style.display="none";
@@ -256,7 +273,7 @@ function toggleCart(){
     box.style.display=box.style.display==="none"?"block":"none";
 }
 
-/* M-PESA (WHATSAPP) */
+/* CHECKOUT */
 function checkout(){
     if(cart.length===0){
         alert("Cart is empty");
@@ -269,9 +286,9 @@ function checkout(){
         message+=item.name+" - KES "+item.price+"%0A";
     });
 
-    message+="%0ATotal: KES "+total;
+    message+="%0A%0ATotal: KES "+total;
 
-    window.open("https://wa.me/254799218520?text="+message,"_blank");
+    window.open("https://wa.me/254712345678?text="+message,"_blank");
 }
 </script>
 
